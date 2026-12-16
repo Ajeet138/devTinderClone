@@ -67,20 +67,27 @@ const { adminAuthor, userAuthor } = require("./middlewares/auth");
 //   },
 // );
 
-app.post("/user/login", (req,res) => {
-    res.send("User Logged in Succesfully");
-})
-
-app.get("/user", userAuthor, (req,res)=> {
-    res.send("User Data Sent")
-})
-
-app.get("/admin/getAllData", adminAuthor, (req, res) => {
-  res.send("All Data sent");
+app.use("/", (err, req, res, next) => {
+  if (err) {
+    // Log your error
+    res.status(500).send("something went wrong");
+  }
 });
 
-app.get("/admin/deleteUser", adminAuthor, (req, res) => {
-  res.send(" Data Deleted");
+app.get("/getUserData", (req, res) => {
+//   try {
+    throw new Error("hdjhjkhfs");
+
+    res.send("User Data Sent");
+//   } catch (err) {
+//     res.status(500).send("Some error  contact support team ");
+//   }
+});
+
+app.use("/", (err, req, res, next) => {
+  if (err) {
+    res.status(500).send("something went wrong");
+  }
 });
 
 app.listen(7777, () => {
