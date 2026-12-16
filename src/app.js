@@ -2,6 +2,10 @@ const express = require("express");
 
 const app = express();
 
+const { adminAuthor, userAuthor } = require("./middlewares/auth");
+
+// app.use("/admin", adminAuthor);
+
 // app.get("/user/:userId", (req, res) => {
 //   console.log(req.params);
 //   res.send({ firstName: "Ajeet", lastName: "Kumar" });
@@ -35,33 +39,49 @@ const app = express();
 
 // Multiple Route Handlers
 
-app.use(
-  "/user",
-  (req, res, next) => {
-    console.log("Route Handler 1!");
-    next();
-    // res.send("Response 1!");
-  },
-  (req, res, next) => {
-    console.log("Route Handler 2!");
-    // res.send("Response 2!");
-    next();
-  },
-  [(req, res, next) => {
-    console.log("Route Handler 3!");
-    // res.send("Response 3!");
-    next();
-  },
-  (req, res, next) => {
-    console.log("Route Handler 4!");
-    // res.send("Response 4!");
-    next();
-  }],
-  (req, res, next) => {
-    console.log("Route Handler 5!");
-    res.send("Response 5!");
-  },
-);
+// app.use(
+//   "/user",
+//   (req, res, next) => {
+//     console.log("Route Handler 1!");
+//     next();
+//     // res.send("Response 1!");
+//   },
+//   (req, res, next) => {
+//     console.log("Route Handler 2!");
+//     // res.send("Response 2!");
+//     next();
+//   },
+//   [(req, res, next) => {
+//     console.log("Route Handler 3!");
+//     // res.send("Response 3!");
+//     next();
+//   },
+//   (req, res, next) => {
+//     console.log("Route Handler 4!");
+//     // res.send("Response 4!");
+//     next();
+//   }],
+//   (req, res, next) => {
+//     console.log("Route Handler 5!");
+//     res.send("Response 5!");
+//   },
+// );
+
+app.post("/user/login", (req,res) => {
+    res.send("User Logged in Succesfully");
+})
+
+app.get("/user", userAuthor, (req,res)=> {
+    res.send("User Data Sent")
+})
+
+app.get("/admin/getAllData", adminAuthor, (req, res) => {
+  res.send("All Data sent");
+});
+
+app.get("/admin/deleteUser", adminAuthor, (req, res) => {
+  res.send(" Data Deleted");
+});
 
 app.listen(7777, () => {
   console.log("server is succesfully listening on the port no 7777 ....");
