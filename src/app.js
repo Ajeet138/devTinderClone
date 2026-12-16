@@ -2,20 +2,40 @@ const express = require("express");
 
 const app = express();
 
-// Request Handler
-// app.use((req, res) => {
-//   res.send("Hello from the server");
+app.get("/user/:userId", (req, res) => {
+  console.log(req.params);
+  res.send({ firstName: "Ajeet", lastName: "Kumar" });
+});
+
+app.post("/user", (req, res) => {
+  res.send("Data succesfully added to the DB");
+});
+
+app.delete("/user", (req, res) => {
+  res.send("Data Deleted Succesfully");
+});
+// Request Handler with router hello
+// app.use("/hello", (req, res) => {
+//   res.send("Hello hello hello from the dshboard!");
 // });
 
-// Request Handler with router hello
-app.use("/hello", (req, res) => {
-  res.send("Hello hello hello from the dshboard!");
+// Request Handler with router test
+// This will match all the http method API calls to /test
+app.use("/test", (req, res) => {
+  res.send("Hello this is the test router!");
 });
+
+// Request Handler
+// Anything that matches after this slash this route handler will handle this. That is why
+// everything is going inside route handler
+// This is wild card route
+// app.use("/", (req, res) => {
+//   res.send("Hello from the server");
+// });
 
 app.listen(7777, () => {
   console.log("server is succesfully listening on the port no 7777 ....");
 });
-
 
 // Create a repository
 //Initialise the repository
