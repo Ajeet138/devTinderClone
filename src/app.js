@@ -5,6 +5,71 @@ const User = require("./models/user");
 
 app.use(express.json());
 
+// Get User By UserId
+app.get("/user", async (req, res) => {
+  const userId = req.body.userId;
+  console.log("userId ", userId);
+  try {
+    const userEmail = await User.findById(userId);
+    if (userEmail.length === 0) {
+      res.status(404).send("User Not found");
+    } else {
+      res.send(userEmail);
+    }
+  } catch (error) {
+    res.status(400).send("Something went wrong");
+  }
+});
+
+// Feed API -- Get all user data from the database
+app.get("/feed", async (req, res) => {
+  try {
+    const users = await User.find({});
+    res.send(users);
+  } catch (error) {
+    res.status(400).send("Something went wrong");
+  }
+});
+
+// Delete a user from the database
+app.delete("/user", async (req, res) => {
+  const userId = req.body.userId;
+  try {
+    const user = await User.findByIdAndDelete(userId);
+    res.send("User Deleted Successfully");
+  } catch (error) {
+    res.status(400).send("Something went wrong");
+  }
+});
+
+// Update data of the user
+// app.patch("/user", async (req, res) => {
+//   const userId = req.body.userId;
+//   const data = req.body;
+//   try {
+//     const user = await User.findByIdAndUpdate({ _id: userId }, data, {
+//       returnDocument: "after",
+//     });
+//     console.log("User ", user);
+//     res.send("User Updated Successfully");
+//   } catch (error) {
+//     res.status(400).send("Something went wrong");
+//   }
+// });
+
+// Update data of the user using email id
+app.patch("/user", async (req, res) => {
+  const emailId = req.body.email;
+  const data = req.body;
+  try {
+    console.log("Hello ", req.body.email);
+    await User.findOneAndUpdate({ emailId: emailId }, data);
+    res.send("User Updated Successfully");
+  } catch (error) {
+    res.status(400).send("Something went wrong");
+  }
+});
+
 app.post("/signup", async (req, res) => {
   console.log(req.body);
   // Creating a new instance of User Model
